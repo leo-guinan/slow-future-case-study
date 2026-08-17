@@ -15,8 +15,10 @@ STYLESHEET="<link rel=\"stylesheet\" href=\"/styles.css\">"
 title() { grep -m1 '^# ' "$1" | sed 's/^# //'; }
 
 # Build the case study page
+# -f gfm-tex_math_dollars: stop pandoc from treating "$" as LaTeX math delimiters,
+#   which otherwise mangles dollar-amount lines (e.g. "$8.20 ... $8.63" -> math span).
 cs_title="$(title "$CS_SRC")"
-cs_html="$(pandoc -f gfm -t html "$CS_SRC")"
+cs_html="$(pandoc -f gfm-tex_math_dollars -t html "$CS_SRC")"
 
 cat > "$SITE/index.html" <<HTML
 <!DOCTYPE html>
