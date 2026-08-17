@@ -1,0 +1,3 @@
+# Local state only; keep built site files tracked so the repo is self-contained/deployable
+.wrangler/
+.DS_Store
